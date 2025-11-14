@@ -1,0 +1,84 @@
+[gd_scene load_steps=13 format=3 uid="uid://beqvsq67fiegk"]
+
+[ext_resource type="Script" uid="uid://rlege56ndvkg" path="res://code/main_character.gd" id="1_uko0k"]
+[ext_resource type="Texture2D" uid="uid://cmy2e606cpff7" path="res://res/spritesheet.png" id="2_fusrn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m1j4b"]
+atlas = ExtResource("2_fusrn")
+region = Rect2(0, 0, 32, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ffy1q"]
+atlas = ExtResource("2_fusrn")
+region = Rect2(32, 0, 32, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_se01g"]
+atlas = ExtResource("2_fusrn")
+region = Rect2(64, 0, 32, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r7r43"]
+atlas = ExtResource("2_fusrn")
+region = Rect2(96, 0, 32, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fhkga"]
+atlas = ExtResource("2_fusrn")
+region = Rect2(128, 0, 32, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a131d"]
+atlas = ExtResource("2_fusrn")
+region = Rect2(160, 0, 32, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sjmh4"]
+atlas = ExtResource("2_fusrn")
+region = Rect2(192, 0, 32, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lsetx"]
+atlas = ExtResource("2_fusrn")
+region = Rect2(224, 0, 32, 35)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mctrd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m1j4b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ffy1q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_se01g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r7r43")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fhkga")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a131d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sjmh4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lsetx")
+}],
+"loop": true,
+"name": &"running",
+"speed": 8.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_agt6t"]
+radius = 6.0
+height = 26.0
+
+[node name="MC" type="Area2D"]
+script = ExtResource("1_uko0k")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_mctrd")
+animation = &"running"
+frame_progress = 0.6559959
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, 2)
+shape = SubResource("CapsuleShape2D_agt6t")
